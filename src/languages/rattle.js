@@ -104,6 +104,13 @@ export default function rattle(hljs) {
         contains: [ANTT],
         relevance: 10
       },
+      // for "x86-64-v3" { machine_code [ ret ] }
+      {
+        begin: [/\bfor/, /\s*/, /"[^"\n]*"/, /\s*(?=\{)/],
+        beginScope: { 1: 'keyword', 3: 'string' },
+        contains: [ANTT],
+        relevance: 10
+      },
       // ghost { from std.List use map };
       { begin: [/\b(?:ghost|prove!)/, /\s*(?=\{)/], beginScope: { 1: 'keyword' }, contains: [ANTT], relevance: 10 },
       // ghost size: { ℕ } = { 13 };

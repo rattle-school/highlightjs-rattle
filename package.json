@@ -1,6 +1,6 @@
 {
   "name": "highlightjs-rattle",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Highlight.js grammars for Rattle (.rt) and AnTT (.antt). Unofficial.",
   "type": "module",
   "exports": {

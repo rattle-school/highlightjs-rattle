@@ -1,4 +1,4 @@
-/*! highlightjs-rattle 0.1.0 | Apache-2.0, with parts BSD-3-Clause | see NOTICE */
+/*! highlightjs-rattle 0.1.1 | Apache-2.0, with parts BSD-3-Clause | see NOTICE */
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
 var __getOwnPropNames = Object.getOwnPropertyNames;
@@ -348,6 +348,13 @@ function rattle(hljs) {
       {
         begin: [`\\b${CLAUSES}\\*?`, /\s*(?=\{)/],
         beginScope: { 1: "keyword" },
+        contains: [ANTT],
+        relevance: 10
+      },
+      // for "x86-64-v3" { machine_code [ ret ] }
+      {
+        begin: [/\bfor/, /\s*/, /"[^"\n]*"/, /\s*(?=\{)/],
+        beginScope: { 1: "keyword", 3: "string" },
         contains: [ANTT],
         relevance: 10
       },
