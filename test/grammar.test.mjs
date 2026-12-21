@@ -66,6 +66,35 @@ test("AnTT's own word samples", () => {
   }
 });
 
+test("every word on AnTT's own list has a color", () => {
+  const { keywords, sorts, signs, marks, marks_of_a_use_line } = JSON.parse(fixture('upstream-words.json'));
+  const one = (code, language, text) => tokens(highlight(code, language)).find((t) => t.text === text)?.category;
+  for (const word of keywords) {
+    assert.equal(one(`a ${word} b`, 'antt', word), 'keyword', word);
+    assert.equal(one(`fn f() ensures { a ${word} b }`, 'rattle', word), 'keyword', `${word} in a clause`);
+    // As part of a longer name, it is not a word.
+    assert.equal(one(`a ${word}' b`, 'antt', word), undefined, `${word}'`);
+  }
+  for (const sort of sorts) assert.equal(one(`a ${sort} b`, 'antt', sort), 'type', sort);
+  // Brackets are signs too, but themes leave brackets plain.
+  for (const sign of signs.filter((s) => !'[]'.includes(s))) assert.equal(one(`a ${sign} b`, 'antt', sign), 'operator', sign);
+  for (const mark of marks) assert.equal(one(`${mark} ${mark === 'pattern' ? 'abbrev ' : ''}f : T`, 'antt', mark), 'keyword', mark);
+  for (const mark of marks_of_a_use_line) assert.equal(one(`${mark} from M use f`, 'antt', mark), 'keyword', mark);
+});
+
+test("every keyword on the Rattle compiler's own list has a color", () => {
+  const { keywords, contextual } = JSON.parse(fixture('upstream-rattle-words.json'));
+  const one = (code, text) => tokens(highlight(code, 'rattle')).find((t) => t.text === text)?.category;
+  for (const word of keywords.filter((w) => w !== '_')) {
+    assert.equal(one(`; ${word} ;`, word), /^(true|false)$/.test(word) ? 'literal' : 'keyword', word);
+    assert.equal(one(`; ${word}_x ;`, word), undefined, `${word}_x`);
+  }
+  for (const [word, code] of contextual) {
+    assert.equal(one(code, word), 'keyword', code);
+    assert.notEqual(one(`; ${word.replace('!', '')} + 1;`, word), 'keyword', `${word} as a name`);
+  }
+});
+
 test('highlighted text is the text that went in', () => {
   for (const f of files) assert.equal(textOf(highlight(fixture(f), languageOf(f))), fixture(f), f);
 });

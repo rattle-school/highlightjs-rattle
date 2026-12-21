@@ -181,11 +181,14 @@ var KEYWORDS2 = [
   "do",
   "dyn",
   "else",
+  "ensures",
   "enum",
   "extern",
   "final",
   "fn",
   "for",
+  "gen",
+  "ghost",
   "if",
   "impl",
   "in",
@@ -200,6 +203,7 @@ var KEYWORDS2 = [
   "priv",
   "pub",
   "ref",
+  "requires",
   "return",
   "self",
   "Self",
@@ -358,7 +362,7 @@ function rattle(hljs) {
       },
       { begin: [/\bfn/, /\s+/, IDENT], beginScope: { 1: "keyword", 3: "title.function" } },
       {
-        begin: [/\blet/, /\s+/, /(?:mut\s+)?/, IDENT],
+        begin: [/\blet/, /\s+/, /(?:pin\s+)?(?:mut\s+)?/, IDENT],
         beginScope: { 1: "keyword", 3: "keyword", 4: "variable" }
       },
       {
@@ -371,6 +375,9 @@ function rattle(hljs) {
       },
       { begin: [/&\s*/, /raw(?=\s+(?:const|mut)\b)/], beginScope: { 2: "keyword" }, relevance: 0 },
       { scope: "keyword", match: /\bsafe(?=\s+(?:extern|fn|static)\b)/ },
+      { scope: "keyword", match: /\basm(?=\s+fn\b)/ },
+      // `&pin mut x`, `struct S(pin T)` and `<level l>`, but not `std::pin::pin` or `level as u8`
+      { scope: "keyword", match: /\b(?:pin|level|logic)(?=\s+(?!(?:as|else|for|if|in|where)\b)[a-zA-Z_$])/ },
       { scope: "punctuation", match: /->/, relevance: 0 },
       { scope: "built_in", match: /\b[a-zA-Z_]\w*!(?!=)/, relevance: 0 },
       {

@@ -7,7 +7,8 @@ AnTT word lists, name boundaries and several patterns in src/languages/antt.js f
 antt/editors/antt.tmLanguage.json and antt/tools/words/words.json from
 https://github.com/anthropics/rattle at 3237c1496bb7566637d2bacf51c67d8c984d4e56.
 These files under test/ are copies from the same commit, whole or in part:
-  fixtures/upstream-words.json, fixtures/clauses.rt, fixtures/clauses-proofs.antt,
+  fixtures/upstream-words.json, fixtures/upstream-rattle-words.json (a list from it),
+  fixtures/clauses.rt, fixtures/clauses-proofs.antt,
   fixtures/ghosts.rt, markup/rattle/clauses.txt, markup/antt/proof.txt
 Copyright 2026 Anthropic PBC. Apache License 2.0, in LICENSE.
 "This product includes software developed at Anthropic PBC."

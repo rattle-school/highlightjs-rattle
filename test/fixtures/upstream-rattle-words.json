@@ -1,0 +1,111 @@
+{
+  "source": "KEYWORDS in rattle/compiler/syntax/src/keyword.rt of anthropics/rattle at 3237c14, and the words that its parser reads as syntax only in some places",
+  "keywords": [
+    "_",
+    "as",
+    "break",
+    "continue",
+    "else",
+    "ensures",
+    "false",
+    "fn",
+    "if",
+    "let",
+    "loop",
+    "mut",
+    "pub",
+    "requires",
+    "return",
+    "true",
+    "use",
+    "while",
+    "Self",
+    "abstract",
+    "async",
+    "await",
+    "become",
+    "box",
+    "const",
+    "crate",
+    "do",
+    "dyn",
+    "enum",
+    "extern",
+    "final",
+    "for",
+    "gen",
+    "ghost",
+    "impl",
+    "in",
+    "macro",
+    "match",
+    "mod",
+    "move",
+    "override",
+    "priv",
+    "ref",
+    "self",
+    "static",
+    "struct",
+    "super",
+    "trait",
+    "try",
+    "type",
+    "typeof",
+    "unsafe",
+    "unsized",
+    "virtual",
+    "where",
+    "yield"
+  ],
+  "contextual": [
+    [
+      "safe",
+      "safe fn f();"
+    ],
+    [
+      "raw",
+      "&raw const x"
+    ],
+    [
+      "pin",
+      "&pin mut x"
+    ],
+    [
+      "asm",
+      "asm fn f() {}"
+    ],
+    [
+      "level",
+      "fn f<level l>() {}"
+    ],
+    [
+      "logic",
+      "trait Owes<level l> logic l {}"
+    ],
+    [
+      "prove!",
+      "prove! { a };"
+    ],
+    [
+      "always",
+      "fn f() always io { a } {}"
+    ],
+    [
+      "canceled",
+      "async fn f() canceled { a } {}"
+    ],
+    [
+      "panics_only_if",
+      "fn f() panics_only_if { a } {}"
+    ],
+    [
+      "total_if",
+      "fn f() total_if { a } {}"
+    ],
+    [
+      "spec",
+      "fn f() spec { a } {}"
+    ]
+  ]
+}
