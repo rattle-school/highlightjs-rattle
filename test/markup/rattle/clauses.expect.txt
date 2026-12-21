@@ -1,0 +1,54 @@
+
+<span class="hljs-keyword">pub</span> <span class="hljs-keyword">fn</span> <span class="hljs-title function_">halves</span>(n: <span class="hljs-type">u8</span>) <span class="hljs-punctuation">-&gt;</span> (<span class="hljs-type">u8</span>, <span class="hljs-type">u8</span>)
+    <span class="hljs-keyword">requires</span> <span class="hljs-symbol">small</span> { n <span class="hljs-operator">&lt;</span> <span class="hljs-number">100</span> }
+    <span class="hljs-keyword">ensures</span> <span class="hljs-symbol">sum</span> { <span class="hljs-variable language_">result</span>.0 <span class="hljs-operator">+</span> <span class="hljs-variable language_">result</span>.1 <span class="hljs-operator">≡</span> n }
+    <span class="hljs-keyword">ensures</span> <span class="hljs-symbol">ordered</span> { <span class="hljs-variable language_">result</span>.0 <span class="hljs-operator">≤</span> <span class="hljs-variable language_">result</span>.1 }
+{
+    (n / <span class="hljs-number">2</span>, n - n / <span class="hljs-number">2</span>)
+}
+
+<span class="hljs-keyword">pub</span> <span class="hljs-keyword">fn</span> <span class="hljs-title function_">below</span>(value: <span class="hljs-type">u8</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">u8</span>
+    <span class="hljs-keyword">ghost</span> <span class="hljs-symbol">limit</span>: { <span class="hljs-type">ℕ</span> }
+    <span class="hljs-keyword">requires</span> { value <span class="hljs-operator">&lt;</span> limit }
+    <span class="hljs-keyword">ensures</span> { <span class="hljs-variable language_">result</span> <span class="hljs-operator">&lt;</span> limit }
+{
+    value
+}
+
+<span class="hljs-keyword">pub</span> <span class="hljs-keyword">fn</span> <span class="hljs-title function_">small</span>() <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">u8</span>
+    <span class="hljs-keyword">ensures</span> { <span class="hljs-variable language_">result</span> <span class="hljs-operator">&lt;</span> <span class="hljs-number">5</span> }
+{
+    <span class="hljs-keyword">let</span> (low, _) = <span class="hljs-title function_ invoke__">halves</span>(<span class="hljs-number">6</span>);
+    <span class="hljs-title function_ invoke__">below</span>(low)
+}
+
+<span class="hljs-keyword">pub</span> <span class="hljs-keyword">fn</span> <span class="hljs-title function_">wait</span>(forever: <span class="hljs-type">bool</span>)
+    <span class="hljs-keyword">total_if</span> { forever <span class="hljs-operator">≡</span> false }
+    <span class="hljs-keyword">panics_only_if</span> { <span class="hljs-operator">⊥</span> }
+{
+    <span class="hljs-keyword">while</span> forever {}
+}
+
+<span class="hljs-keyword">pub</span> <span class="hljs-keyword">fn</span> <span class="hljs-title function_">checked</span>(n: <span class="hljs-type">u8</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">u8</span>
+    <span class="hljs-keyword">panics_only_if</span> { n <span class="hljs-operator">≡</span> <span class="hljs-number">0</span> }
+{
+    <span class="hljs-built_in">assert!</span>(n != <span class="hljs-number">0</span>);
+    n - <span class="hljs-number">1</span>
+}
+
+<span class="hljs-keyword">pub</span> <span class="hljs-keyword">async</span> <span class="hljs-keyword">fn</span> <span class="hljs-title function_">bump</span>(n: &amp;<span class="hljs-keyword">mut</span> <span class="hljs-type">u8</span>)
+    <span class="hljs-keyword">requires</span> { n.old <span class="hljs-operator">&lt;</span> <span class="hljs-number">255</span> }
+    <span class="hljs-keyword">ensures</span> { n.new <span class="hljs-operator">≡</span> n.old <span class="hljs-operator">+</span> <span class="hljs-number">1</span> }
+    <span class="hljs-keyword">canceled</span> { n.new <span class="hljs-operator">≡</span> n.old }
+{
+    *n += <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-keyword">pub</span> <span class="hljs-keyword">fn</span> <span class="hljs-title function_">greet</span>() <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">Result</span>&lt;<span class="hljs-type">usize</span>, Errno&gt;
+    <span class="hljs-keyword">requires</span> <span class="hljs-symbol">io</span> { io.old <span class="hljs-operator">≡</span> <span class="hljs-operator">[]</span> }
+    <span class="hljs-keyword">always</span> <span class="hljs-symbol">io</span> { specs.<span class="hljs-type">Own</span> (<span class="hljs-keyword">λ</span> calls. length calls <span class="hljs-operator">≤</span> <span class="hljs-number">1</span>) io.log }
+    <span class="hljs-keyword">ensures</span> <span class="hljs-symbol">io</span> { length io.new <span class="hljs-operator">≡</span> <span class="hljs-number">1</span> }
+{
+    io::<span class="hljs-title function_ invoke__">write</span>(<span class="hljs-number">1</span>, <span class="hljs-string">b&quot;hi&quot;</span>)
+}
+

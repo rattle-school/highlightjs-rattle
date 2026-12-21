@@ -1,0 +1,15 @@
+//! rattle.school's first program: a proved `max`, and a `main` whose exit status is proved.
+
+#![total]
+
+fn max(x: u8, y: u8) -> u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x < y { y } else { x }
+}
+
+fn main() -> u8
+    ensures { result ≡ 7 }
+{
+    max(3, 7)
+}

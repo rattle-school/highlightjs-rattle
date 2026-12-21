@@ -1,0 +1,27 @@
+{
+  "name": "highlightjs-rattle",
+  "version": "0.1.0",
+  "description": "Highlight.js grammars for Rattle (.rt) and AnTT (.antt). Unofficial.",
+  "type": "module",
+  "exports": {
+    ".": { "import": "./src/index.js", "require": "./dist/index.cjs" },
+    "./dist/*": "./dist/*"
+  },
+  "files": ["src", "dist", "NOTICE"],
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "demo": "node demo/build.mjs"
+  },
+  "keywords": ["highlight.js", "highlightjs", "syntax", "rattle", "antt"],
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/rattle-school/highlightjs-rattle#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/rattle-school/highlightjs-rattle.git" },
+  "bugs": "https://github.com/rattle-school/highlightjs-rattle/issues",
+  "peerDependencies": { "highlight.js": "^11.9.0" },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "highlight.js": "^11.13.0",
+    "markdown-it": "^14.1.0"
+  }
+}

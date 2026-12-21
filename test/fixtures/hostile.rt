@@ -1,0 +1,11 @@
+//! Text that would be markup if it got out: </code></pre><script>alert(1)</script>
+
+/// <img src=x onerror="alert('doc')">
+fn page<T: Into<String>>(name: &str) -> &'static str
+    requires { "</span><script>" ≡ "&amp;" × 1 < 2 }
+    ensures <b> { result ≡ "\"}<i>" }
+{
+    let quote = '"';
+    let tag = r#"<a href="javascript:alert(1)">"#;
+    "<script>alert('string')</script> &lt;"
+}

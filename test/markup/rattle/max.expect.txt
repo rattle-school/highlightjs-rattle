@@ -1,0 +1,15 @@
+<span class="hljs-comment">//! rattle.school&#x27;s first program: a proved `max`, and a `main` whose exit status is proved.</span>
+
+<span class="hljs-meta">#![total]</span>
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">max</span>(x: <span class="hljs-type">u8</span>, y: <span class="hljs-type">u8</span>) <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">u8</span>
+    <span class="hljs-keyword">ensures</span> { <span class="hljs-variable language_">result</span> <span class="hljs-operator">≡</span> specs.larger x y }
+{
+    <span class="hljs-keyword">if</span> x &lt; y { y } <span class="hljs-keyword">else</span> { x }
+}
+
+<span class="hljs-keyword">fn</span> <span class="hljs-title function_">main</span>() <span class="hljs-punctuation">-&gt;</span> <span class="hljs-type">u8</span>
+    <span class="hljs-keyword">ensures</span> { <span class="hljs-variable language_">result</span> <span class="hljs-operator">≡</span> <span class="hljs-number">7</span> }
+{
+    <span class="hljs-title function_ invoke__">max</span>(<span class="hljs-number">3</span>, <span class="hljs-number">7</span>)
+}

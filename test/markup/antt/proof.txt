@@ -1,0 +1,11 @@
+small-below-requires known = omega (known.halves-low.ensures.sum, known.halves-low.ensures.ordered)
+
+mod _ ⦃R : Resources⦄ ⦃S : Setting⦄ ⦃B : HasBuiltins⦄ where
+  pub keep-returns* : (e : Entry needs.keep-subject) → needs.keep-returns*-goal e
+  keep-returns* e _ h = record {
+    same_locals = refl;
+    steps = entailed (
+        mono itself (
+          choosing _ (needs.keep-returns*-after e h (record {})).0
+            (mono (observed_mono λ _ _. (refl, tt)) itself)));
+  }

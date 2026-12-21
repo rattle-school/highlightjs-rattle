@@ -1,0 +1,11 @@
+small-below-requires known <span class="hljs-operator">=</span> omega (known.halves-low.ensures.sum, known.halves-low.ensures.ordered)
+
+<span class="hljs-keyword">mod</span> <span class="hljs-operator">_</span> ⦃<span class="hljs-type">R</span> <span class="hljs-operator">:</span> <span class="hljs-type">Resources</span>⦄ ⦃<span class="hljs-type">S</span> <span class="hljs-operator">:</span> <span class="hljs-type">Setting</span>⦄ ⦃<span class="hljs-type">B</span> <span class="hljs-operator">:</span> <span class="hljs-type">HasBuiltins</span>⦄ <span class="hljs-keyword">where</span>
+  <span class="hljs-keyword">pub</span> <span class="hljs-title function_">keep-returns*</span> <span class="hljs-operator">:</span> (e <span class="hljs-operator">:</span> <span class="hljs-type">Entry</span> needs.keep-subject) <span class="hljs-operator">→</span> needs.keep-returns*-goal e
+  keep-returns* e <span class="hljs-operator">_</span> h <span class="hljs-operator">=</span> <span class="hljs-keyword">record</span> {
+    same_locals <span class="hljs-operator">=</span> refl;
+    steps <span class="hljs-operator">=</span> entailed (
+        mono itself (
+          choosing <span class="hljs-operator">_</span> (needs.keep-returns*-after e h (<span class="hljs-keyword">record</span> {})).0
+            (mono (observed_mono <span class="hljs-keyword">λ</span> <span class="hljs-operator">_</span> <span class="hljs-operator">_</span>. (refl, tt)) itself)));
+  }

@@ -1,0 +1,6 @@
+<span class="hljs-keyword">from</span> <span class="hljs-type">Prim</span>.<span class="hljs-type">Native</span>.<span class="hljs-type">Nat</span> <span class="hljs-keyword">use</span> <span class="hljs-type">ℕ</span>
+<span class="hljs-keyword">from</span> native.<span class="hljs-type">Bool</span> <span class="hljs-keyword">use</span> ltb
+<span class="hljs-keyword">from</span> std.<span class="hljs-type">Bool</span> <span class="hljs-keyword">use</span> cond
+
+<span class="hljs-keyword">abbrev</span> <span class="hljs-keyword">pub</span> <span class="hljs-title function_">larger</span> <span class="hljs-operator">:</span> <span class="hljs-type">ℕ</span> <span class="hljs-operator">→</span> <span class="hljs-type">ℕ</span> <span class="hljs-operator">→</span> <span class="hljs-type">ℕ</span>
+larger x y <span class="hljs-operator">=</span> cond (ltb x y) y x
