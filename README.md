@@ -4,8 +4,6 @@
 
 From [Rattle School](https://rattle.school/), an independent project. Not made or endorsed by Anthropic.
 
-> Not on npm yet. Until it is, install from GitHub: `npm install highlight.js github:rattle-school/highlightjs-rattle`
-
 ## Use
 
 ```bash
